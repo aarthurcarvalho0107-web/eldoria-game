@@ -1,0 +1,385 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>As Crônicas de Eldoria</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #f59e0b;
+            --gold-bright: #fef08a;
+            --stone-dark: #090d16;
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #060911;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        .font-medieval {
+            font-family: 'Cinzel', serif;
+        }
+
+        @keyframes pulseGold {
+            0%, 100% {
+                box-shadow: 0 0 18px rgba(245, 158, 11, 0.35), inset 0 1px 0 rgba(254, 243, 199, 0.45);
+            }
+            50% {
+                box-shadow: 0 0 32px rgba(245, 158, 11, 0.78), inset 0 1px 0 rgba(254, 243, 199, 0.8);
+            }
+        }
+
+        @keyframes floatSoft {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+
+        .animate-gold-pulse {
+            animation: pulseGold 2.5s infinite ease-in-out;
+        }
+
+        .animate-float-soft {
+            animation: floatSoft 3.2s infinite ease-in-out;
+        }
+
+        /* Painel Ornamentado RPG */
+        .rpg-panel {
+            background: linear-gradient(160deg, rgba(24, 33, 52, 0.96) 0%, rgba(10, 15, 28, 0.98) 100%);
+            border: 2px solid #b45309;
+            box-shadow:
+                0 0 0 1px rgba(251, 191, 36, 0.24),
+                inset 0 0 24px rgba(0, 0, 0, 0.85),
+                0 18px 40px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .rpg-panel::before {
+            content: '';
+            position: absolute;
+            inset: 3px;
+            border: 1px solid rgba(245, 158, 11, 0.22);
+            border-radius: inherit;
+            pointer-events: none;
+        }
+
+        /* Botões Fantasia Medieval 3D */
+        .fantasy-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            background: linear-gradient(180deg, #d97706 0%, #92400e 52%, #78350f 100%);
+            border: 1.5px solid #fbbf24;
+            box-shadow:
+                0 4px 0 #451a03,
+                0 7px 16px rgba(0, 0, 0, 0.65),
+                inset 0 1px 1px rgba(254, 243, 199, 0.65);
+            color: #fef3c7;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.88);
+            transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease, opacity 0.15s ease;
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .fantasy-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -110%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.22), transparent);
+            transform: skewX(-20deg);
+            transition: left 0.45s ease;
+            pointer-events: none;
+        }
+
+        .fantasy-btn:hover:not(:disabled)::after {
+            left: 160%;
+        }
+
+        .fantasy-btn:hover:not(:disabled) {
+            filter: brightness(1.12);
+            transform: translateY(-1px);
+            box-shadow:
+                0 5px 0 #451a03,
+                0 10px 20px rgba(245, 158, 11, 0.35),
+                inset 0 1px 2px rgba(254, 243, 199, 0.85);
+        }
+
+        .fantasy-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow:
+                0 1px 0 #451a03,
+                0 3px 6px rgba(0, 0, 0, 0.6),
+                inset 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .fantasy-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+            filter: grayscale(0.8);
+            transform: none;
+        }
+
+        .fantasy-btn-ruby {
+            background: linear-gradient(180deg, #dc2626 0%, #991b1b 55%, #7f1d1d 100%);
+            border-color: #fca5a5;
+            box-shadow: 0 4px 0 #450a0a, 0 7px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(254, 202, 202, 0.6);
+        }
+        .fantasy-btn-ruby:active:not(:disabled) {
+            box-shadow: 0 1px 0 #450a0a, 0 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .fantasy-btn-arcane {
+            background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 52%, #1e3a8a 100%);
+            border-color: #93c5fd;
+            box-shadow: 0 4px 0 #172554, 0 7px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(219, 234, 254, 0.65);
+        }
+        .fantasy-btn-arcane:active:not(:disabled) {
+            box-shadow: 0 1px 0 #172554, 0 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .fantasy-btn-emerald {
+            background: linear-gradient(180deg, #059669 0%, #047857 52%, #065f46 100%);
+            border-color: #6ee7b7;
+            box-shadow: 0 4px 0 #022c22, 0 7px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(209, 250, 229, 0.65);
+        }
+        .fantasy-btn-emerald:active:not(:disabled) {
+            box-shadow: 0 1px 0 #022c22, 0 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .fantasy-btn-slate {
+            background: linear-gradient(180deg, #475569 0%, #334155 52%, #1e293b 100%);
+            border-color: #94a3b8;
+            box-shadow: 0 4px 0 #0f172a, 0 7px 15px rgba(0, 0, 0, 0.6), inset 0 1px 1px rgba(226, 232, 240, 0.45);
+        }
+        .fantasy-btn-slate:active:not(:disabled) {
+            box-shadow: 0 1px 0 #0f172a, 0 3px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .class-card {
+            background: linear-gradient(180deg, rgba(30, 41, 59, 0.88) 0%, rgba(15, 23, 42, 0.96) 100%);
+            border: 2px solid #334155;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+            transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .class-card:hover, .class-card.selected {
+            border-color: #f59e0b;
+            transform: translateY(-4px);
+            background: linear-gradient(180deg, rgba(51, 65, 85, 0.94) 0%, rgba(15, 23, 42, 0.98) 100%);
+            box-shadow: 0 14px 28px -6px rgba(245, 158, 11, 0.38), inset 0 0 18px rgba(245, 158, 11, 0.12);
+        }
+
+        .dpad-stone {
+            background: radial-gradient(circle at 35% 35%, #334155, #0f172a);
+            border: 1.5px solid #64748b;
+            box-shadow: 0 4px 0 #020617, inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            color: #e2e8f0;
+            touch-action: none;
+            transition: transform 0.07s ease, background 0.07s ease;
+        }
+
+        .dpad-stone:active, .dpad-stone.pressed {
+            background: radial-gradient(circle at center, #d97706, #78350f);
+            border-color: #fcd34d;
+            color: #fffbeb;
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #020617, 0 0 14px rgba(245, 158, 11, 0.7);
+        }
+
+        input[type="range"].rpg-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            background: rgba(15, 23, 42, 0.95);
+            height: 6px;
+            border-radius: 999px;
+            border: 1px solid rgba(245, 158, 11, 0.5);
+        }
+
+        input[type="range"].rpg-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 35%, #fef08a, #d97706);
+            border: 1.5px solid #fffbeb;
+            box-shadow: 0 0 8px rgba(245, 158, 11, 0.75);
+            cursor: pointer;
+        }
+
+        canvas {
+            display: block;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #090d16;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b45309;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 overflow-hidden">
+
+    <!-- ==================== TELA INICIAL ==================== -->
+    <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[radial-gradient(ellipse_at_top,_#1e1b4b_0%,_#090d16_55%,_#02040a_100%)] overflow-y-auto">
+        <div class="max-w-4xl w-full text-center my-auto py-3">
+            <div class="mb-2 inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-950/70 border border-amber-500/50 text-amber-300 text-xs tracking-widest uppercase font-semibold shadow-lg">
+                <span>✦</span> RPG de Aventura & Fantasia <span>✦</span>
+            </div>
+            <h1 class="font-medieval text-4xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-100 via-amber-400 to-amber-700 drop-shadow-[0_4px_16px_rgba(245,158,11,0.45)] mb-2">
+                As Crônicas de Eldoria
+            </h1>
+            <p class="text-slate-300 text-xs sm:text-sm max-w-xl mx-auto mb-5 px-2">
+                Explore quatro regiões conectadas, complete missões, forje equipamentos e enfrente Ignis, o Dragão Ancestral.
+            </p>
+
+            <!-- Nome do Herói -->
+            <div class="max-w-xs mx-auto mb-5">
+                <label for="hero-name-input" class="block text-[11px] uppercase tracking-widest text-amber-400 font-bold mb-1">Nome do Herói</label>
+                <input id="hero-name-input" type="text" maxlength="16" value="Aric" placeholder="Seu nome..."
+                    class="w-full px-4 py-2 rounded-xl bg-slate-900/95 border-2 border-amber-600/70 text-center text-amber-100 font-medieval font-bold tracking-wide focus:outline-none focus:border-amber-400 shadow-inner">
+            </div>
+
+            <!-- Seleção de Classe -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6 px-2">
+                <!-- Guerreiro -->
+                <div onclick="GameApp.selectClass('warrior')" id="card-warrior" class="class-card selected cursor-pointer rounded-2xl p-4 text-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <canvas id="preview-warrior" width="56" height="56" class="rounded-xl bg-slate-950/90 border border-amber-500/40"></canvas>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-red-950/90 text-red-300 border border-red-600/50">Vanguarda</span>
+                    </div>
+                    <h3 class="font-medieval text-lg font-bold text-amber-400">Guerreiro</h3>
+                    <p class="text-xs text-slate-400 mb-3 leading-relaxed">Alta vida e armadura pesada. Golpes potentes com chance de atordoar.</p>
+                    <div class="space-y-1 text-xs bg-slate-950/65 p-2.5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between"><span class="text-slate-400">HP / MP:</span><span class="text-emerald-400 font-bold">130 / 40</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">ATQ / DEF:</span><span class="text-amber-300 font-bold">16 / 10</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-[11px] text-amber-200"><b>Golpe Sísmico:</b> 190% dano + atordoa</div>
+                    </div>
+                </div>
+
+                <!-- Mago -->
+                <div onclick="GameApp.selectClass('mage')" id="card-mage" class="class-card cursor-pointer rounded-2xl p-4 text-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <canvas id="preview-mage" width="56" height="56" class="rounded-xl bg-slate-950/90 border border-indigo-500/40"></canvas>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-950/90 text-indigo-300 border border-indigo-600/50">Arcano</span>
+                    </div>
+                    <h3 class="font-medieval text-lg font-bold text-amber-400">Mago</h3>
+                    <p class="text-xs text-slate-400 mb-3 leading-relaxed">Grande reserva de mana e magias explosivas de alto impacto.</p>
+                    <div class="space-y-1 text-xs bg-slate-950/65 p-2.5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between"><span class="text-slate-400">HP / MP:</span><span class="text-emerald-400 font-bold">90 / 100</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">ATQ / DEF:</span><span class="text-amber-300 font-bold">22 / 5</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-[11px] text-amber-200"><b>Meteoro Arcano:</b> 240% dano mágico</div>
+                    </div>
+                </div>
+
+                <!-- Arqueiro -->
+                <div onclick="GameApp.selectClass('archer')" id="card-archer" class="class-card cursor-pointer rounded-2xl p-4 text-left">
+                    <div class="flex items-center justify-between mb-2">
+                        <canvas id="preview-archer" width="56" height="56" class="rounded-xl bg-slate-950/90 border border-emerald-500/40"></canvas>
+                        <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-950/90 text-emerald-300 border border-emerald-600/50">Precisão</span>
+                    </div>
+                    <h3 class="font-medieval text-lg font-bold text-amber-400">Arqueiro</h3>
+                    <p class="text-xs text-slate-400 mb-3 leading-relaxed">Alta taxa de acertos críticos e rajada precisa de flechas.</p>
+                    <div class="space-y-1 text-xs bg-slate-950/65 p-2.5 rounded-xl border border-slate-800">
+                        <div class="flex justify-between"><span class="text-slate-400">HP / MP:</span><span class="text-emerald-400 font-bold">105 / 65</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">ATQ / DEF:</span><span class="text-amber-300 font-bold">19 / 7</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-[11px] text-amber-200"><b>Chuva de Flechas:</b> 215% dano + crítico</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões Iniciar / Continuar -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+                <button onclick="GameApp.startNewGame()" class="fantasy-btn animate-gold-pulse w-full sm:w-auto px-8 py-3.5 rounded-xl font-medieval font-bold text-base sm:text-lg tracking-wide">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path d="M14.5 17.5L3 6V3h3l11.5 11.5M13 19l6-6M16 16l4 4M19 21l2-2"/>
+                    </svg>
+                    Iniciar Aventura
+                </button>
+                <button id="btn-continue" onclick="GameApp.loadSavedGame()" class="hidden fantasy-btn fantasy-btn-slate w-full sm:w-auto px-7 py-3.5 rounded-xl font-medieval font-bold text-base">
+                    <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                    </svg>
+                    Continuar Jogo
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TELA PRINCIPAL DO JOGO ==================== -->
+    <div id="game-ui" class="hidden flex-col h-full w-full relative">
+
+        <!-- HUD Superior -->
+        <header class="z-20 bg-gradient-to-b from-slate-900 via-slate-900/95 to-slate-950/95 border-b-2 border-amber-700/60 px-2.5 sm:px-4 py-2 flex flex-wrap items-center justify-between gap-2 shadow-2xl">
+            <!-- Retrato e Barras do Herói -->
+            <div class="flex items-center gap-2.5">
+                <div class="relative shrink-0">
+                    <canvas id="hud-portrait" width="44" height="44" class="rounded-xl bg-slate-950 border-2 border-amber-500 shadow-md"></canvas>
+                    <span id="hud-level-badge" class="absolute -bottom-1.5 -right-1.5 bg-amber-600 border border-amber-200 text-[10px] font-black px-1.5 rounded-md text-white shadow">1</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="hud-name" class="font-medieval font-bold text-amber-300 text-sm sm:text-base">Aric</span>
+                        <span id="hud-class-tag" class="hidden sm:inline text-[10px] uppercase tracking-wider px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">Guerreiro</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-1">
+                        <div class="w-24 sm:w-32 bg-slate-950 rounded-full h-3.5 border border-slate-700/90 p-0.5 overflow-hidden relative">
+                            <div id="hud-hp-bar" class="bg-gradient-to-r from-red-600 via-emerald-500 to-emerald-400 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                            <span id="hud-hp-text" class="absolute inset-0 text-[9px] font-bold flex items-center justify-center text-white drop-shadow">130/130</span>
+                        </div>
+                        <div class="w-20 sm:w-28 bg-slate-950 rounded-full h-3.5 border border-slate-700/90 p-0.5 overflow-hidden relative">
+                            <div id="hud-mp-bar" class="bg-gradient-to-r from-blue-700 via-sky-500 to-cyan-300 h-full rounded-full transition-all duration-300" style="width: 100%"></div>
+                            <span id="hud-mp-text" class="absolute inset-0 text-[9px] font-bold flex items-center justify-center text-white drop-shadow">40/40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Região Atual e XP -->
+            <div class="hidden md:flex flex-col items-center bg-slate-950/80 px-4 py-1 rounded-xl border border-amber-800/40">
+                <span id="hud-region" class="font-medieval text-sm font-bold text-amber-300">Vila de Carvalhal</span>
+                <div class="flex items-center gap-2 w-36 mt-1">
+                    <span class="text-[9px] font-bold text-purple-400">XP</span>
+                    <div class="flex-1 bg-slate-900 rounded-full h-1.5 border border-slate-800 overflow-hidden">
+                        <div id="hud-xp-bar" class="bg-gradient-to-r from-purple-600 to-fuchsia-400 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recursos, Áudio e Ações -->
+            <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+                <!-- Ouro -->
+                <div class="flex items-center gap-1 bg-slate-950/90 px-2.5 py-1.5 rounded-xl border border-amber-700/50 text-xs sm:text-sm">
+                    <span class="text-amber-400 font-black">●</span>
+                    <span id="hud-gold" class="font-bold text-amber-300">60</span>
+                </div>
+
+                <!-- Poção Rápida -->
+                <button onclick="GameApp.usePotionOutOfCombat('hp')" title="Usar Poção de Vida" class="fanta
