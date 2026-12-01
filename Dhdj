@@ -1,0 +1,329 @@
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>As Crônicas de Eldoria - RPG</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold: #f59e0b;
+            --gold-light: #fcd34d;
+            --bg-dark: #0f172a;
+            --panel-bg: rgba(15, 23, 42, 0.92);
+        }
+
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: manipulation;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #090d16;
+            color: #f8fafc;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+            height: 100vh;
+            width: 100vw;
+        }
+
+        .font-medieval {
+            font-family: 'Cinzel', serif;
+        }
+
+        /* Animações personalizadas */
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
+            50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.8); }
+        }
+
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-8px); }
+            40% { transform: translateX(8px); }
+            60% { transform: translateX(-5px); }
+            80% { transform: translateX(5px); }
+        }
+
+        .animate-glow {
+            animation: pulseGlow 2.5s infinite;
+        }
+
+        .animate-float {
+            animation: floatSlow 3s ease-in-out infinite;
+        }
+
+        .animate-shake {
+            animation: shake 0.4s ease-in-out;
+        }
+
+        .rpg-border {
+            border: 2px solid #b45309;
+            box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.8), 0 10px 25px rgba(0, 0, 0, 0.6);
+            background: linear-gradient(145deg, rgba(30, 41, 59, 0.95), rgba(15, 23, 42, 0.98));
+        }
+
+        .rpg-btn {
+            background: linear-gradient(180deg, #b45309 0%, #78350f 100%);
+            border: 1px solid #f59e0b;
+            box-shadow: 0 4px 0 #451a03, 0 6px 12px rgba(0,0,0,0.5);
+            transition: all 0.1s ease;
+        }
+
+        .rpg-btn:hover:not(:disabled) {
+            background: linear-gradient(180deg, #d97706 0%, #92400e 100%);
+            transform: translateY(-1px);
+        }
+
+        .rpg-btn:active:not(:disabled) {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #451a03;
+        }
+
+        .rpg-btn:disabled {
+            opacity: 0.45;
+            cursor: not-allowed;
+            filter: grayscale(0.7);
+        }
+
+        .class-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            border: 2px solid #334155;
+        }
+
+        .class-card:hover, .class-card.selected {
+            border-color: #f59e0b;
+            transform: translateY(-5px);
+            background: linear-gradient(180deg, rgba(51, 65, 85, 0.9) 0%, rgba(15, 23, 42, 0.95) 100%);
+            box-shadow: 0 12px 24px -4px rgba(245, 158, 11, 0.35);
+        }
+
+        canvas {
+            display: block;
+            image-rendering: auto;
+        }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b45309;
+            border-radius: 3px;
+        }
+    </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden bg-slate-950">
+
+    <!-- ==================== TELA INICIAL ==================== -->
+    <div id="start-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-4 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-slate-900 via-slate-950 to-black overflow-y-auto">
+        <div class="max-w-4xl w-full text-center my-auto py-4">
+            <!-- Título -->
+            <div class="mb-2 inline-block px-4 py-1 rounded-full bg-amber-950/60 border border-amber-600/50 text-amber-400 text-xs sm:text-sm tracking-widest uppercase font-semibold">
+                Aventura RPG Épica
+            </div>
+            <h1 class="font-medieval text-4xl sm:text-6xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-b from-amber-200 via-amber-400 to-amber-700 drop-shadow-[0_4px_12px_rgba(245,158,11,0.4)] mb-3">
+                As Crônicas de Eldoria
+            </h1>
+            <p class="text-slate-300 text-sm sm:text-base max-w-xl mx-auto mb-6 px-2">
+                As sombras despertaram nas terras antigas. Escolha sua linhagem, forje seu destino e derrote o Dragão Ignis nas profundezas do vulcão.
+            </p>
+
+            <!-- Nome do Herói -->
+            <div class="max-w-xs mx-auto mb-6">
+                <label class="block text-xs uppercase tracking-wider text-amber-400/90 font-semibold mb-1">Nome do Herói</label>
+                <input id="hero-name-input" type="text" maxlength="16" value="Aric" placeholder="Digite seu nome..."
+                    class="w-full px-4 py-2 rounded-lg bg-slate-900/90 border border-amber-600/60 text-center text-white font-semibold focus:outline-none focus:border-amber-400 shadow-inner">
+            </div>
+
+            <!-- Seleção de Classes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8 px-2">
+                <!-- Guerreiro -->
+                <div onclick="selectClass('warrior')" id="card-warrior" class="class-card selected cursor-pointer rounded-xl p-4 bg-slate-900/80 text-left relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-3xl">⚔️</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-red-950 text-red-300 border border-red-700/50">Vanguarda</span>
+                    </div>
+                    <h3 class="font-medieval text-xl font-bold text-amber-400 mb-1">Guerreiro</h3>
+                    <p class="text-xs text-slate-400 mb-3">Mestre das lâminas e armaduras pesadas. Alta resistência e golpes devastadores.</p>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">Vida (HP):</span><span class="text-emerald-400 font-bold">130</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Energia (MP):</span><span class="text-sky-400 font-bold">40</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Ataque / Defesa:</span><span class="text-amber-300 font-bold">16 / 10</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-amber-200/90">✨ <b>Golpe Sísmico:</b> 190% dano + atordoa</div>
+                    </div>
+                </div>
+
+                <!-- Mago -->
+                <div onclick="selectClass('mage')" id="card-mage" class="class-card cursor-pointer rounded-xl p-4 bg-slate-900/80 text-left relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-3xl">🔮</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-700/50">Arcano</span>
+                    </div>
+                    <h3 class="font-medieval text-xl font-bold text-amber-400 mb-1">Mago</h3>
+                    <p class="text-xs text-slate-400 mb-3">Manipulador dos elementos primordiais. Poder mágico explosivo capaz de incinerar inimigos.</p>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">Vida (HP):</span><span class="text-emerald-400 font-bold">90</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Mana (MP):</span><span class="text-sky-400 font-bold">100</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Ataque / Defesa:</span><span class="text-amber-300 font-bold">22 / 5</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-amber-200/90">🔥 <b>Meteoro Arcano:</b> 240% dano mágico</div>
+                    </div>
+                </div>
+
+                <!-- Arqueiro -->
+                <div onclick="selectClass('archer')" id="card-archer" class="class-card cursor-pointer rounded-xl p-4 bg-slate-900/80 text-left relative overflow-hidden">
+                    <div class="flex items-center justify-between mb-2">
+                        <span class="text-3xl">🏹</span>
+                        <span class="text-xs font-bold px-2 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-700/50">Precisão</span>
+                    </div>
+                    <h3 class="font-medieval text-xl font-bold text-amber-400 mb-1">Arqueiro</h3>
+                    <p class="text-xs text-slate-400 mb-3">Caçador ágil das florestas. Equilíbrio letal com altíssima chance de acertos críticos.</p>
+                    <div class="space-y-1 text-xs">
+                        <div class="flex justify-between"><span class="text-slate-400">Vida (HP):</span><span class="text-emerald-400 font-bold">105</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Foco (MP):</span><span class="text-sky-400 font-bold">65</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Ataque / Defesa:</span><span class="text-amber-300 font-bold">19 / 7</span></div>
+                        <div class="pt-1 border-t border-slate-800 text-amber-200/90">⚡ <b>Chuva de Flechas:</b> 3 disparos rápidos</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Botões de Ação -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <button onclick="startNewGame()" class="rpg-btn animate-glow w-full sm:w-auto px-8 py-3.5 rounded-xl font-medieval font-bold text-lg text-amber-100 tracking-wide cursor-pointer">
+                    ⚔️ Iniciar Nova Jornada
+                </button>
+                <button id="btn-continue" onclick="loadSavedGame()" class="hidden w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 font-medieval font-bold text-base text-amber-300 transition cursor-pointer">
+                    📜 Continuar Aventura
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== INTERFACE PRINCIPAL DO JOGO ==================== -->
+    <div id="game-ui" class="hidden flex-col h-full w-full relative">
+        
+        <!-- HUD Superior -->
+        <header class="z-20 bg-slate-900/95 border-b border-amber-700/50 px-3 py-2 flex flex-wrap items-center justify-between gap-2 shadow-lg">
+            <!-- Status do Herói -->
+            <div class="flex items-center gap-3">
+                <div id="hud-avatar" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-amber-950 border-2 border-amber-500 flex items-center justify-center text-2xl shadow-inner">
+                    ⚔️
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span id="hud-name" class="font-medieval font-bold text-amber-300 text-sm sm:text-base">Aric</span>
+                        <span id="hud-level" class="text-xs font-bold px-2 py-0.5 rounded bg-amber-600/30 border border-amber-500/50 text-amber-200">Nív. 1</span>
+                    </div>
+                    <!-- Barras HP / MP / XP -->
+                    <div class="flex items-center gap-2 mt-1">
+                        <!-- HP -->
+                        <div class="w-24 sm:w-32 bg-slate-950 rounded-full h-3 border border-slate-700 overflow-hidden relative" title="Vida">
+                            <div id="hud-hp-bar" class="bg-gradient-to-r from-red-600 to-emerald-500 h-full transition-all duration-300" style="width: 100%"></div>
+                            <span id="hud-hp-text" class="absolute inset-0 text-[9px] font-bold flex items-center justify-center text-white drop-shadow">130/130</span>
+                        </div>
+                        <!-- MP -->
+                        <div class="w-20 sm:w-28 bg-slate-950 rounded-full h-3 border border-slate-700 overflow-hidden relative" title="Mana / Energia">
+                            <div id="hud-mp-bar" class="bg-gradient-to-r from-blue-700 to-sky-400 h-full transition-all duration-300" style="width: 100%"></div>
+                            <span id="hud-mp-text" class="absolute inset-0 text-[9px] font-bold flex items-center justify-center text-white drop-shadow">40/40</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Região Atual & Recursos -->
+            <div class="flex items-center gap-2 sm:gap-4">
+                <div class="hidden md:flex flex-col items-end">
+                    <span id="hud-region" class="font-medieval text-sm font-bold text-amber-400">🏡 Vila de Carvalhal</span>
+                    <div class="w-28 bg-slate-950 rounded-full h-1.5 mt-1 border border-slate-800 overflow-hidden" title="Experiência">
+                        <div id="hud-xp-bar" class="bg-purple-500 h-full transition-all duration-300" style="width: 0%"></div>
+                    </div>
+                </div>
+
+                <!-- Ouro & Poções rápidas -->
+                <div class="flex items-center gap-2 bg-slate-950/90 px-2.5 py-1.5 rounded-lg border border-slate-800 text-xs sm:text-sm">
+                    <span title="Ouro" class="flex items-center gap-1 font-bold text-amber-400">🪙 <span id="hud-gold">50</span></span>
+                    <span class="text-slate-700">|</span>
+                    <button onclick="usePotionOutOfCombat('hp')" title="Usar Poção de Vida" class="flex items-center gap-1 font-bold text-rose-400 hover:scale-105 transition cursor-pointer">
+                        🧪 <span id="hud-potions">2</span>
+                    </button>
+                </div>
+
+                <!-- Botões Menu -->
+                <div class="flex items-center gap-1.5">
+                    <button onclick="toggleModal('inventory-modal')" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-amber-300 text-sm font-semibold cursor-pointer" title="Mochila e Equipamentos">
+                        🎒 <span class="hidden sm:inline">Herói</span>
+                    </button>
+                    <button onclick="toggleSound()" id="btn-sound" class="p-2 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-slate-200 text-sm cursor-pointer" title="Som">
+                        🔊
+                    </button>
+                    <button onclick="returnToMenu()" class="p-2 rounded-lg bg-slate-800 hover:bg-red-950 border border-slate-600 text-slate-300 text-sm cursor-pointer" title="Salvar e Sair">
+                        ⚙️
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Área Principal (Canvas do Mundo + Rastreador de Missão) -->
+        <main class="relative flex-1 w-full h-full overflow-hidden bg-slate-950">
+            <canvas id="world-canvas" class="w-full h-full"></canvas>
+
+            <!-- Banner Mobile de Região -->
+            <div class="md:hidden absolute top-2 left-2 z-10 bg-slate-900/85 backdrop-blur-sm px-3 py-1 rounded-lg border border-amber-700/40 pointer-events-none">
+                <span id="hud-region-mobile" class="font-medieval text-xs font-bold text-amber-400">🏡 Vila de Carvalhal</span>
+            </div>
+
+            <!-- Rastreador de Missão (Quest Tracker) -->
+            <div id="quest-tracker" class="absolute top-2 right-2 z-10 max-w-[210px] sm:max-w-xs bg-slate-900/85 backdrop-blur-sm p-2.5 sm:p-3 rounded-xl border border-amber-600/50 shadow-lg pointer-events-none">
+                <div class="flex items-center gap-1.5 text-amber-400 font-medieval font-bold text-xs sm:text-sm mb-1">
+                    <span>📜</span>
+                    <span id="quest-title">Missão Ativa</span>
+                </div>
+                <p id="quest-desc" class="text-[11px] sm:text-xs text-slate-200 leading-snug">Fale com o Ancião Eldrin na vila.</p>
+                <div id="quest-progress" class="mt-1.5 text-[11px] font-bold text-emerald-400"></div>
+            </div>
+
+            <!-- Botão de Interação Contextual (aparece perto de NPCs/Baús/Portais) -->
+            <button id="interact-btn" onclick="triggerInteraction()" class="hidden absolute bottom-28 sm:bottom-8 left-1/2 -translate-x-1/2 z-20 rpg-btn px-5 py-2.5 rounded-full font-bold text-sm text-amber-100 flex items-center gap-2 animate-bounce cursor-pointer">
+                <span id="interact-icon">💬</span>
+                <span id="interact-label">Interagir (Espaço)</span>
+            </button>
+
+            <!-- D-Pad Virtual para Celular/Tablet -->
+            <div id="mobile-controls" class="sm:hidden absolute bottom-4 left-4 z-20 grid grid-cols-3 gap-1.5 w-36 h-36 opacity-85">
+                <div></div>
+                <button onpointerdown="setVirtualKey('ArrowUp', true)" onpointerup="setVirtualKey('ArrowUp', false)" onpointerleave="setVirtualKey('ArrowUp', false)" class="bg-slate-800/90 active:bg-amber-600 border border-slate-600 rounded-xl flex items-center justify-center text-xl shadow-lg">▲</button>
+                <div></div>
+                <button onpointerdown="setVirtualKey('ArrowLeft', true)" onpointerup="setVirtualKey('ArrowLeft', false)" onpointerleave="setVirtualKey('ArrowLeft', false)" class="bg-slate-800/90 active:bg-amber-600 border border-slate-600 rounded-xl flex items-center justify-center text-xl shadow-lg">◀</button>
+                <button onclick="triggerInteraction()" class="bg-amber-700/90 active:bg-amber-500 border border-amber-400 rounded-xl flex items-center justify-center text-sm font-bold shadow-lg">⚡</button>
+                <button onpointerdown="setVirtualKey('ArrowRight', true)" onpointerup="setVirtualKey('ArrowRight', false)" onpointerleave="setVirtualKey('ArrowRight', false)" class="bg-slate-800/90 active:bg-amber-600 border border-slate-600 rounded-xl flex items-center justify-center text-xl shadow-lg">▶</button>
+                <div></div>
+                <button onpointerdown="setVirtualKey('ArrowDown', true)" onpointerup="setVirtualKey('ArrowDown', false)" onpointerleave="setVirtualKey('ArrowDown', false)" class="bg-slate-800/90 active:bg-amber-600 border border-slate-600 rounded-xl flex items-center justify-center text-xl shadow-lg">▼</button>
+                <div></div>
+            </div>
+
+            <!-- Dica de Controles Desktop -->
+            <div class="hidden sm:block absolute bottom-3 left-3 z-10 bg-slate-900/75 px-3 py-1.5 rounded-lg border border-slate-800 text-[11px] text-slate-400 pointer-events-none">
+                Mover: <b class="text-slate-200">WASD / Setas</b> ou <b class="text-slate-200">Clique no Mapa</b> • Interagir: <b class="text-slate-200">Espaço / E</b>
+            </div>
+        </main>
+    </div>
+
+    <!-- ==================== TELA DE COMBATE POR TURNOS ==================== -->
+    <div id="combat-screen" class="hidden fixed inset-0 z-40 flex flex-col justify-between bg-slate-950/95 backdrop-blur-md p-3 sm:p-6">
+        <!-- Cabeçalho do Com
